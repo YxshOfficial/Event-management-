@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: auto;
+  /* Lenis handles smoothing */
+  background-color: #0a0a0a;
+}
+
+body {
+  @apply bg-charcoal text-ivory font-sans antialiased overflow-x-hidden;
+  cursor: none;
+  /* Hide default cursor for custom one */
+}
+
+/* Custom Selection Color */
+::selection {
+  @apply bg-champagne-gold text-charcoal;
+}
+
+/* Lenis Recommended Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar (Subtle for dark mode) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-charcoal;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-50 rounded-full opacity-20;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-champagne-gold;
+}
+
+/* Utilities */
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  color: transparent;
+}
